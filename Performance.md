@@ -19,10 +19,18 @@ Three consecutive `Invoke-WebRequest` samples (HTML only, not full waterfall):
 
 | Stage | Sample times (ms) | Approx. HTML size |
 |-------|-------------------|-------------------|
-| **Before** | 842 / 431 / 342 | ~130 KB (`v1.11` page) |
-| **After** | *(filled after deploy)* | ~130 KB class (`v1.12`) |
+| **Before** (v1.11) | 842 / 431 / 342 (avg **~538 ms**) | ~130 KB |
+| **After** (v1.12, post-deploy) | 511 / 340 / 590 (avg **~480 ms**) | ~132 KB |
 
-Full page feel is dominated by images + third-party CSS/JS. Cutting media ~45→3 MB is the primary win; HTML timing alone understates the gain for real users.
+### Key media after deploy (live)
+
+| Asset | Size | Fetch time (sample) |
+|-------|------|---------------------|
+| `images/hero.jpeg?v=2.0` | ~213 KB (was ~10.2 MB) | ~645 ms |
+| `images/contact.jpg?v=2.0` | ~169 KB (was ~2.7 MB) | ~407 ms |
+| `favicon.ico?v=2.0` | 819 B (was ~200 KB) | ~77 ms |
+
+Full page feel is dominated by images + third-party CSS/JS. Cutting media **~44.6 MB → ~3.2 MB (~93%)** is the primary win; HTML-only timing is a weaker signal and can vary with network.
 
 ### Optimizations applied (v1.12)
 
