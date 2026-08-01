@@ -30,12 +30,11 @@ Icon library used throughout the website for visual elements and UI components.
 
 ### Google Fonts
 Typography using:
-- **Inter** - For body text and UI elements
-- **Space Grotesk** - For headings and titles
-- **Playfair Display** - For special headings
+- **Inter** - Body text and UI
+- **Space Grotesk** - Headings (weights limited for performance)
 
-### AOS (Animate On Scroll)
-Library for scroll-based animations that enhance user experience without impacting performance.
+### Motion
+Minimal CSS transitions only. No scroll-animation library (AOS removed in v1.13 for a calmer, professional feel).
 
 ## Hosting and Deployment
 

@@ -36,11 +36,18 @@ Full page feel is dominated by images + third-party CSS/JS. Cutting media **~44.
 
 1. Batch image compression via `scripts/optimize_images.py` (Pillow).
 2. Removed unused **Playfair Display** font family; limited Inter / Space Grotesk weights.
-3. `preconnect` + hero `preload`; async Font Awesome & AOS CSS.
+3. `preconnect` + hero `preload`; async Font Awesome CSS.
 4. `loading="lazy"` / `decoding="async"` on below-fold images.
-5. Deferred AOS; shorter loading overlay (400ms).
-6. Shrunk `favicon.ico` (~200 KB → under 1 KB).
-7. Cache-bust query `?v=2.0` on assets.
+5. Shrunk `favicon.ico` (~200 KB → under 1 KB).
+6. Cache-bust query `?v=2.0` on assets.
+
+### Professional polish (v1.13)
+
+1. **Removed** AOS library (CSS/JS) and all `data-aos` attributes.
+2. **Removed** loading splash, scroll-progress bar, floating tire decorations, typewriter hero title.
+3. **Removed** marquee brand carousel (static brand row), mouse parallax, card click bounce, stats count-up.
+4. Softened hover motion (1–4px lift, no scale pop); section titles no longer all-caps shout.
+5. Lean site script: nav, mobile menu, smooth scroll, mailto form, header space check only.
 
 ### How to re-measure
 

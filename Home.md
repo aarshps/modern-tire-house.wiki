@@ -11,7 +11,6 @@ Welcome to the official wiki for Modern Tire House SPC, your trusted tire trader
 - [[Development Guidelines]] - Guidelines for contributing to the project
 - [[Deployment]] - Deployment processes and workflows
 - [[Maintenance]] - Regular maintenance procedures
-- [[Performance]] - Load-time and weight optimizations
 - [[Troubleshooting]] - Solutions for common issues
 - [[FAQ]] - Frequently asked questions
 
@@ -67,7 +66,7 @@ modern-tire-house/
 - **Styling**: Custom CSS with modern design principles
 - **Fonts**: Google Fonts (Inter, Space Grotesk, Playfair Display)
 - **Icons**: Font Awesome 6.4.0
-- **Animations**: AOS (Animate On Scroll) Library
+- **Motion**: Minimal CSS transitions only (no scroll animation library)
 - **Images**: Optimized JPEG format
 - **Hosting**: cPanel Shared Hosting via FTP Deployment
 
@@ -102,7 +101,6 @@ Special thanks to the following tools and services that make this project possib
 
 - [Font Awesome](https://fontawesome.com) - Icon library
 - [Google Fonts](https://fonts.google.com) - Typography
-- [AOS](https://michalsnik.github.io/aos/) - Animate on scroll library
 - [Img Shields](https://shields.io) - Badges
 - [Mermaid](https://mermaid-js.github.io/) - Diagrams
 - [GitHub](https://github.com) - Code hosting and CI/CD
