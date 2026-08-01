@@ -10,6 +10,7 @@
 - [[Development Guidelines]]
 - [[Deployment]]
 - [[Maintenance]]
+- [[Performance]]
 - [[Troubleshooting]]
 - [[FAQ]]
 
