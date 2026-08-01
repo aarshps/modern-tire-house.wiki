@@ -1,98 +1,68 @@
-# Deployment and Workflows
+# Deployment
 
-Modern Tire House SPC uses GitHub Actions for automated deployment and maintenance workflows.
+Modern Tire House uses **manual** GitHub Actions workflows for release and FTP deploy to GoDaddy cPanel.
 
-## GitHub Actions Workflows
+## Workflows
 
-The project uses two main GitHub Actions workflows located in `.github/workflows/`:
+### Deploy Website via FTP (`deploy.yml`)
 
-### 1. Deploy Website via FTP (`deploy.yml`)
+- **Trigger:** workflow_dispatch (Actions UI or `gh workflow run`)
+- **Input:** optional `version` tag (else latest GitHub Release)
+- **Action:** sync repo files to server `public_html/`
+- **Runtime actions:** `actions/checkout@v5`, `SamKirkland/FTP-Deploy-Action@v4.4.0` (**Node 24**)
 
-This workflow deploys the website files to the cPanel hosting environment via FTP.
+### Create Release (`release.yml`)
 
-**Trigger**: Manual (workflow_dispatch)
+- **Trigger:** workflow_dispatch
+- Optional custom tag/name; otherwise auto-increments patch version
+- Uses `actions/checkout@v5`
 
-**Inputs**:
-- `version`: Tagged version to deploy (optional)
+## Secrets (configure once per repo)
 
-**Process**:
-1. Checks out the code from the specified version or main branch
-2. If no version is specified, fetches the latest release
-3. Syncs files to the cPanel server using FTP
+Repository → **Settings** → **Secrets and variables** → **Actions**:
 
-**Actions (Node 24 runtimes)**:
-- `actions/checkout@v5`
-- `SamKirkland/FTP-Deploy-Action@v4.4.0`
+| Secret | Notes |
+|--------|--------|
+| `FTP_SERVER` | Hostname **or** shared hosting IP |
+| `FTP_USERNAME` | cPanel / Special FTP username |
+| `FTP_PASSWORD` | cPanel password (reset in GoDaddy if unknown) |
 
-**Secrets Required**:
-- `FTP_SERVER`: FTP server address (hostname or shared hosting IP)
-- `FTP_USERNAME`: FTP username
-- `FTP_PASSWORD`: FTP password
+### Finding FTP details (GoDaddy)
 
-### 2. Create Release (`release.yml`)
+1. [My Products](https://account.godaddy.com/products) → **Web Hosting** → **Manage**
+2. **FTP Manager** (or cPanel → FTP Accounts)
+3. Special FTP account → **Configure FTP Client** / Manual Settings  
+   - Server may be listed as `ftp.yourdomain.com`  
+   - If that name does not resolve, use the site’s IP from `nslookup yourdomain.com`
+4. Password: Hosting dashboard → **Settings** → change **cPanel Password** (this updates primary FTP)
 
-This workflow creates a new GitHub release with auto-generated version numbers.
+## Standard release path
 
-**Trigger**: Manual (workflow_dispatch)
+1. Merge/push to `main`
+2. Create a Release tag
+3. Run **Deploy Website via FTP** with that tag
+4. Visit https://moderntirehouse.com and hard-refresh
+5. Confirm footer **site version** matches the intended UI release
 
-**Inputs**:
-- `release_tag`: Tag for the new release (optional)
-- `release_name`: Name for the new release (optional)
+CLI example:
 
-**Process**:
-1. Checks out the repository with full history
-2. Gets the last tag to determine the next version number
-3. Auto-generates a tag if none is provided (incrementing patch version)
-4. Auto-generates a release name if none is provided
-5. Creates a new GitHub release with auto-generated release notes
-
-**Actions (Node 24 runtimes)**:
-- `actions/checkout@v5`
-
-## Deployment Process
-
-To deploy the website:
-
-1. **Make Changes**: Update the `home.html` file or other assets as needed
-2. **Commit Changes**: Commit and push changes to the `main` branch
-3. **Create Release**: Run the "Create Release" workflow to tag the new version
-4. **Deploy**: Run the "Deploy Website via FTP" workflow, optionally specifying the version to deploy
-5. **Verify**: Open https://moderntirehouse.com and confirm the footer version and key content look correct (hard-refresh if the browser caches assets)
-
-## Manual Deployment
-
-If needed, you can also deploy manually:
-
-1. Connect to the cPanel hosting via FTP
-2. Upload the updated files to the `public_html/` directory
-3. Hard-refresh the live site (or clear local browser cache) and confirm the deployment
-
-## Versioning
-
-The project follows semantic versioning (SemVer):
-- MAJOR version for incompatible changes
-- MINOR version for new functionality
-- PATCH version for bug fixes
-
-The "Create Release" workflow automatically increments the PATCH version if no specific tag is provided.
-
-## Environment Variables
-
-The following environment variables and secrets are used in the workflows:
-
-- `GITHUB_TOKEN`: Automatically provided by GitHub for release creation
-- `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD`: Required by the Deploy Website via FTP workflow
+```bash
+gh release create v1.0.x --title "Release v1.0.x" --generate-notes --target main
+gh workflow run "Deploy Website via FTP" --ref main -f version=v1.0.x
+```
 
 ## Troubleshooting
 
-If deployment fails:
+| Problem | What to try |
+|---------|-------------|
+| DNS / could not resolve FTP host | Set `FTP_SERVER` to shared IP from `nslookup` |
+| 530 Access denied | Reset cPanel password; update `FTP_PASSWORD` |
+| Workflow timeout on FTP | Re-run job; confirm host allows FTP from GitHub runners |
+| Site looks old after deploy | Hard-refresh (`Ctrl+F5`); check asset `?v=` query on files |
+| “Node.js 20 is deprecated” | Ensure checkout v5+ and FTP-Deploy-Action v4.4.0+ |
 
-1. Check that all required FTP secrets are configured in the GitHub repository settings
-2. Verify that the FTP credentials are correct and can write to `public_html/`
-3. If the FTP hostname does not resolve, set `FTP_SERVER` to the shared hosting IP instead
-4. Check the workflow logs for specific error messages
-5. Test manual FTP deployment to isolate issues
+## Related
 
-### Node.js runner deprecations
-
-GitHub Actions JavaScript actions must target a supported Node runtime. This repository uses **Node 24** action releases (`actions/checkout@v5`, `SamKirkland/FTP-Deploy-Action@v4.4.0`) so deploys are not forced off deprecated Node 20 runtimes.
+- [[Operations Handbook]] — full operator summary  
+- [[Performance]] — weight and load expectations  
+- [[Troubleshooting]] — general site issues  

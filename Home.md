@@ -9,6 +9,7 @@ Welcome to the official wiki for Modern Tire House SPC, your trusted tire trader
 - [[Website Sections]] - Breakdown of each website section
 - [[Technologies]] - Technologies used in the website
 - [[Development Guidelines]] - Guidelines for contributing to the project
+- [[Operations Handbook]] - How we run hosting, deploy, and quality bars
 - [[Deployment]] - Deployment processes and workflows
 - [[Maintenance]] - Regular maintenance procedures
 - [[Troubleshooting]] - Solutions for common issues

@@ -8,6 +8,7 @@
 - [[Website Sections]]
 - [[Technologies]]
 - [[Development Guidelines]]
+- [[Operations Handbook]]
 - [[Deployment]]
 - [[Maintenance]]
 - [[Performance]]
