@@ -49,7 +49,7 @@ Full page feel is dominated by images + third-party CSS/JS. Cutting media **~44.
 4. Softened hover motion (1–4px lift, no scale pop); section titles no longer all-caps shout.
 5. Lean site script: nav, mobile menu, smooth scroll, mailto form, header space check only.
 
-### Readability & alignment standards (v1.14)
+### Readability & alignment standards (v1.14–v1.15)
 
 Aligned with common international web typography / WCAG-oriented layout practice:
 
@@ -59,12 +59,14 @@ Aligned with common international web typography / WCAG-oriented layout practice
 | Body leading | `line-height: 1.65` |
 | Measure | Long copy max **~65ch**; section headers constrained |
 | Content width | Shared shell **72rem** + fluid gutters `clamp(1rem, 4vw, 2rem)` |
-| Section rhythm | Vertical padding `clamp(4rem, 8vw, 6rem)` |
+| Section rhythm | Vertical padding `clamp(4rem, 8vw, 6rem)` (base CSS + tokens) |
 | Multi-line body | **Left-aligned** on cards/about (not center) |
-| Type scale | Fluid headings via `clamp()` |
+| Type scale | Fluid headings via `clamp()` in base rules |
 | Forms | ~44px min input height; 16px input font (no iOS zoom) |
 | Contact rows | `align-items: flex-start` for multi-line addresses |
 | Grids | `minmax(min(100%, …), 1fr)` for even card columns |
+
+**v1.15:** Base layout no longer fights the readability layer — replaced fixed `1400px` shells and `8rem` section padding with the same design tokens end to end.
 
 Re-apply helper: `python scripts/apply_readability.py`
 
