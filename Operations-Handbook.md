@@ -97,3 +97,12 @@ International web typography practice:
 - FTP secrets restored on the current public repo; deploy verified.
 - Node 20 deprecation fixed via action upgrades.
 - Performance + professional polish + readability alignment shipped through site **v1.15**.
+
+## Website hosting on Vercel (in progress)
+
+- Vercel account/project: https://vercel.com/aarshps/modern-tire-house
+- Live preview: https://modern-tire-house.vercel.app
+- Repo includes `vercel.json` so `/` serves `home.html`.
+- Custom domain `moderntirehouse.com` still requires a **renewed domain** at GoDaddy plus DNS records from Vercel (do not change MX if Professional Email stays on GoDaddy).
+- GoDaddy **Web Hosting Starter** can be dropped only after Vercel + DNS are verified.
+- Deploy path: push `main` (GitHub integration) and/or `vercel --prod`.
