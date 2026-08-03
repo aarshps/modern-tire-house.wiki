@@ -1,89 +1,70 @@
 # Operations Handbook
 
-Human guide for Modern Tire House web/email operations (updated **2026-08**).  
-**Do not put passwords or payment amounts in this wiki.** Money details: private finance repo (owner only).
+Human guide for Modern Tire House digital ops (**updated 2026-08**).  
+**No passwords or rupee amounts here.** Confidential finance: private finance repo (owner).
 
-## What this is
+## Product
 
 | Item | Detail |
 |------|--------|
-| Client site | **Modern Tire House SPC** (Oman) |
-| Live URL | https://moderntirehouse.com |
-| Vercel alias | https://modern-tire-house.vercel.app |
+| Business | Modern Tire House SPC (Oman) |
+| Website | https://moderntirehouse.com |
+| Vercel preview | https://modern-tire-house.vercel.app |
 | Public code | https://github.com/aarshps/modern-tire-house |
-| Site type | Static single page (`home.html` + images) |
 
-Footer **site version** (e.g. v1.15) is separate from git **release tags**.
-
-## Architecture (current)
-
-```
-GoDaddy                          Vercel
-├── Domain registration          └── Static site hosting + SSL
-├── DNS (A → Vercel; MX → mail)
-└── Professional Email ×3
-     (sales@, jinesh@, nagandran@)
-```
+## Architecture
 
 | Piece | Provider | Notes |
 |-------|----------|--------|
-| Website | **Vercel** | Project under aarshps; GitHub connected |
-| Domain | **GoDaddy** | Renew manually; Auto-Renew preferred **Off** |
-| Email | **GoDaddy** Pro Light ×3 | Renew manually |
-| cPanel Web Hosting | **Removed** | Do not repurchase unless abandoning Vercel |
+| Website hosting + HTTPS | **Vercel** | Static site; auto SSL |
+| Domain name | **GoDaddy** | Privacy + lock on |
+| DNS | **GoDaddy** | A → Vercel; **MX kept for email** |
+| Team email (3) | **GoDaddy** Professional Email | sales@, jinesh@, nagandran@ |
+| Old cPanel Web Hosting | **Removed** | Do not re-add unless leaving Vercel |
 
-### DNS rules
+### Why this split
+Static brochure sites do not need paid shared hosting. Domain and mailbox renewals stay at GoDaddy. Web deploys from GitHub → Vercel.
 
-- **A records** for `@` point at **Vercel** (IPs from Vercel domain settings / `vercel domains verify`).
-- **Keep MX and email-related records** so Professional Email keeps working.
-- Changing web hosting must not wipe mail DNS.
+## Deploy website
 
-## Deploy the website
+1. Edit `home.html` / assets; test locally.  
+2. Push `main` (Vercel usually auto-deploys).  
+3. Hard-refresh the live domain; check footer version.  
 
-1. Change and test locally (`home.html` / assets).
-2. Push to **`main`** on GitHub (Vercel usually auto-deploys).
-3. Or run `vercel --prod` from a machine logged into Vercel CLI as **aarshps**.
-4. Hard-refresh https://moderntirehouse.com and confirm footer version.
+Optional CLI: `vercel --prod` while logged in as aarshps.  
+Config: `vercel.json` serves `/` from `home.html`.
 
-`vercel.json` makes `/` serve `home.html`.
+## Renewals (owner process)
 
-Legacy **FTP → cPanel** workflows may still exist in the repo but **hosting was deleted** — treat FTP as obsolete unless cPanel is bought again.
-
-## Renewals (high level)
-
-| Product | Where | Typical next window |
-|---------|--------|---------------------|
+| What | Where | Rough next window |
+|------|--------|-------------------|
 | Domain | GoDaddy | Before **Aug 2027** |
 | Emails ×3 | GoDaddy | Before **Sep 2027** |
-| Hosting | — | N/A on Vercel |
+| Web hosting | — | N/A (Vercel) |
 
-- Owner uses **Varisankya** for reminders and **Muthal** for account books.
-- **Auto-Renew:** intentionally **off** unless the owner changes policy.
-- Exact rupee amounts, confirmation numbers, and invoices are **not** in this wiki.
+- **Auto-Renew is intentionally off** — use **Varisankya** (or calendar) reminders.  
+- **Muthal** holds formal accounts.  
+- Client invoices and GoDaddy receipts live in the **private finance** repo, not this wiki.  
+- Early planning estimate (~33k) was a draft; use the official invoice on file in finance.
+
+## SSL / security (plain language)
+
+- Site HTTPS: **automatic on Vercel**.  
+- Older manual ZeroSSL/cPanel installs are **legacy** (archives kept privately).  
+- Client “security suite” packaging is a **billing** topic, not a public wiki price list.
 
 ## Site quality bar
 
-### Performance
-- Keep images compressed (repo script `scripts/optimize_images.py`).
-- Avoid multi‑MB originals; lazy-load below the fold.
-
-### Professional UI
-Avoid: AOS, loading splash, floating decorations, typewriter hero, logo marquees, count-up stats. Soft CSS hovers only.
-
-### Readability
-~16px body, comfortable line-height, limited measure for long text, consistent page width/gutters, left-aligned multi-line card copy.
+- Compress images before upload; avoid multi‑MB originals.  
+- No flashy scroll libraries, loading splash, typewriter hero, floating ornaments.  
+- Readable type: comfortable line length and spacing; left-align long body text on cards.
 
 ## Confidentiality
 
 | Public | Private |
 |--------|---------|
-| Site code, wiki, agent skills (no money) | Finance repo, invoices, GoDaddy receipts, markups |
+| Code, this wiki, non-financial agent skills | Invoices, receipts CSV, confirmations, SSL private keys, markups |
 
-If unsure whether a number is confidential, put it only in the private finance repo.
+## Related
 
-## Related wiki pages
-
-- [[Deployment]] — deploy detail  
-- [[Performance]] — weight / UX bar  
-- [[Troubleshooting]]  
-- [[Project Structure]]  
+[[Deployment]] · [[Performance]] · [[Troubleshooting]] · [[Project Structure]]
