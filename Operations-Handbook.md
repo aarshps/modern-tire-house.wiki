@@ -59,6 +59,21 @@ Config: `vercel.json` serves `/` from `home.html`.
 - No flashy scroll libraries, loading splash, typewriter hero, floating ornaments.  
 - Readable type: comfortable line length and spacing; left-align long body text on cards.
 
+## Client-facing language (Ajyal branding)
+
+Anything the **client** sees (email, WhatsApp, invoices, quotes) must use **Ajyal service names**, not backend vendors:
+
+| Client-facing name | What it covers (for your understanding only) |
+|--------------------|-----------------------------------------------|
+| **Ajyal Digital Identity Management** | Domain (`moderntirehouse.com`) |
+| **Ajyal Cloud Infrastructure** | Website hosting / servers |
+| **Ajyal Encrypted Security Suite** | Website security / HTTPS trust packaging |
+| **Enterprise Communication Licenses** | Professional email (3 users) |
+
+Do **not** mention GoDaddy, Vercel, cPanel, or certificate vendors in client messages.  
+Completion updates should describe the **full billed package** as renewed/fulfilled, plus performance improvements when relevant.  
+Exact amounts belong on the formal invoice (and private finance records)—prefer not to post totals in group chats.
+
 ## Confidentiality
 
 | Public | Private |
