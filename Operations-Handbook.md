@@ -1,108 +1,89 @@
 # Operations Handbook
 
-Human-oriented summary of how this project is run (updated after the 2026 maintenance session). **Do not store passwords or commercial pricing here.**
+Human guide for Modern Tire House web/email operations (updated **2026-08**).  
+**Do not put passwords or payment amounts in this wiki.** Money details: private finance repo (owner only).
 
-## What this project is
+## What this is
 
 | Item | Detail |
 |------|--------|
-| Product | Static marketing website for **Modern Tire House SPC** (Oman) |
+| Client site | **Modern Tire House SPC** (Oman) |
 | Live URL | https://moderntirehouse.com |
-| Code | https://github.com/aarshps/modern-tire-house (**public**) |
-| Stack | Single-page `home.html` + image assets |
-| Hosting | GoDaddy cPanel shared hosting → files in `public_html/` |
-| Deploy | GitHub Actions → FTP (manual workflow) |
+| Vercel alias | https://modern-tire-house.vercel.app |
+| Public code | https://github.com/aarshps/modern-tire-house |
+| Site type | Static single page (`home.html` + images) |
 
-Footer shows **site version** (e.g. `v1.15`). GitHub **release tags** (e.g. `v1.0.5`) are separate.
+Footer **site version** (e.g. v1.15) is separate from git **release tags**.
 
-## Repository hygiene (important)
+## Architecture (current)
 
-This repo is **public**. Confidential material must not live here:
+```
+GoDaddy                          Vercel
+├── Domain registration          └── Static site hosting + SSL
+├── DNS (A → Vercel; MX → mail)
+└── Professional Email ×3
+     (sales@, jinesh@, nagandran@)
+```
 
-- FTP / cPanel passwords, SSL private keys
-- Agency billing, markups, invoices, salaries, internal cost tables
+| Piece | Provider | Notes |
+|-------|----------|--------|
+| Website | **Vercel** | Project under aarshps; GitHub connected |
+| Domain | **GoDaddy** | Renew manually; Auto-Renew preferred **Off** |
+| Email | **GoDaddy** Pro Light ×3 | Renew manually |
+| cPanel Web Hosting | **Removed** | Do not repurchase unless abandoning Vercel |
 
-Those belong in a private vault or local private folders—not in git or this wiki.
+### DNS rules
 
-If secrets were ever committed historically: remove them, rotate passwords, and treat old git history as potentially exposed until purged (private archive / new clean repo).
+- **A records** for `@` point at **Vercel** (IPs from Vercel domain settings / `vercel domains verify`).
+- **Keep MX and email-related records** so Professional Email keeps working.
+- Changing web hosting must not wipe mail DNS.
 
-## Deploy (happy path)
+## Deploy the website
 
-1. Edit and test `home.html` / assets locally.
-2. Commit and push to `main`.
-3. Create a GitHub Release (tag), or use the **Create Release** workflow.
-4. Run **Deploy Website via FTP** with that tag (or latest release).
-5. Open the live site and **hard-refresh** (`Ctrl+F5`). Confirm footer version.
+1. Change and test locally (`home.html` / assets).
+2. Push to **`main`** on GitHub (Vercel usually auto-deploys).
+3. Or run `vercel --prod` from a machine logged into Vercel CLI as **aarshps**.
+4. Hard-refresh https://moderntirehouse.com and confirm footer version.
 
-### Actions secrets (names only)
+`vercel.json` makes `/` serve `home.html`.
 
-| Secret | Purpose |
-|--------|---------|
-| `FTP_SERVER` | Host or **shared IP** (see below) |
-| `FTP_USERNAME` | cPanel special / primary FTP user |
-| `FTP_PASSWORD` | cPanel password |
+Legacy **FTP → cPanel** workflows may still exist in the repo but **hosting was deleted** — treat FTP as obsolete unless cPanel is bought again.
 
-Workflows use **Node 24** action versions (`actions/checkout@v5`, `SamKirkland/FTP-Deploy-Action@v4.4.0`).
+## Renewals (high level)
 
-### FTP tips learned in practice
+| Product | Where | Typical next window |
+|---------|--------|---------------------|
+| Domain | GoDaddy | Before **Aug 2027** |
+| Emails ×3 | GoDaddy | Before **Sep 2027** |
+| Hosting | — | N/A on Vercel |
 
-1. **`ftp.moderntirehouse.com` may not resolve** on some networks. Use `nslookup moderntirehouse.com` and set `FTP_SERVER` to the **A record IP** if needed.
-2. **Special FTP account** password is usually the **cPanel password**. GoDaddy does not show the old password—reset under Hosting → Manage → **Settings** → cPanel Password.
-3. Local smoke test: FTP login that lists directories is good; **530** means wrong password.
-4. First deploy after secret changes: re-run once if you see a control-socket timeout.
+- Owner uses **Varisankya** for reminders and **Muthal** for account books.
+- **Auto-Renew:** intentionally **off** unless the owner changes policy.
+- Exact rupee amounts, confirmation numbers, and invoices are **not** in this wiki.
 
-## Site quality bar (current production)
+## Site quality bar
 
 ### Performance
-
-- Media was reduced from roughly **~45 MB → ~3 MB** via compression (`scripts/optimize_images.py` in the repo).
-- Prefer progressive JPEGs at display size; never re-upload multi‑megabyte camera originals.
-- Lazy-load below-the-fold images; keep the favicon tiny; limit web fonts.
+- Keep images compressed (repo script `scripts/optimize_images.py`).
+- Avoid multi‑MB originals; lazy-load below the fold.
 
 ### Professional UI
+Avoid: AOS, loading splash, floating decorations, typewriter hero, logo marquees, count-up stats. Soft CSS hovers only.
 
-Intentionally **removed** for a calmer B2B feel:
+### Readability
+~16px body, comfortable line-height, limited measure for long text, consistent page width/gutters, left-aligned multi-line card copy.
 
-- Scroll animation libraries (AOS)
-- Loading splash screens
-- Floating decorative elements / mouse parallax
-- Typewriter hero titles
-- Brand marquees and count-up gimmicks
+## Confidentiality
 
-Keep motion to subtle CSS hovers only.
+| Public | Private |
+|--------|---------|
+| Site code, wiki, agent skills (no money) | Finance repo, invoices, GoDaddy receipts, markups |
 
-### Readability / alignment
+If unsure whether a number is confidential, put it only in the private finance repo.
 
-International web typography practice:
+## Related wiki pages
 
-- ~16px base text, line-height ~1.5–1.65
-- Long paragraphs constrained (~65 characters measure)
-- Shared content width (~72rem) and even section spacing
-- Multi-line card and about text **left-aligned**
-- Forms with usable touch targets and 16px inputs (mobile)
-
-## Where to read more
-
-| Topic | Page |
-|-------|------|
-| Deploy detail | [[Deployment]] |
-| Speed & before/after numbers | [[Performance]] |
-| Structure | [[Project Structure]] |
-| Tech stack | [[Technologies]] |
-| Fixes | [[Troubleshooting]] |
-
-## Session changelog (high level)
-
-- Public repo cleaned of commercial billing content; agent automation uses skills, not billing docs.
-- FTP secrets restored on the current public repo; deploy verified.
-- Node 20 deprecation fixed via action upgrades.
-- Performance + professional polish + readability alignment shipped through site **v1.15**.
-
-## Website hosting on Vercel (in progress)
-
-- Vercel account/project: https://vercel.com/aarshps/modern-tire-house
-- Live preview: https://modern-tire-house.vercel.app
-- Repo includes `vercel.json` so `/` serves `home.html`.
-- Custom domain `moderntirehouse.com` still requires a **renewed domain** at GoDaddy plus DNS records from Vercel (do not change MX if Professional Email stays on GoDaddy).
-- GoDaddy **Web Hosting Starter** can be dropped only after Vercel + DNS are verified.
-- Deploy path: push `main` (GitHub integration) and/or `vercel --prod`.
+- [[Deployment]] — deploy detail  
+- [[Performance]] — weight / UX bar  
+- [[Troubleshooting]]  
+- [[Project Structure]]  
